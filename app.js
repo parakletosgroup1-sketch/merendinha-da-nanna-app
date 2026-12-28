@@ -1,6 +1,6 @@
 const CODE='MERENDINHA';
 const EMO=['🥐','🧁','🥪','🍪','🍓','⏱️','❄️','🌾','🧃'];
-const UP1='#CHECKOUT_UPSELL1',UP2='#CHECKOUT_UPSELL2';
+const UP2='https://pay.wiapy.com/checkout/6b31f8c65b076a48659f9c45';
 let D=null,hist=[];const $=s=>document.querySelector(s),V=$('#v');
 const ls={get:(k,d)=>{try{const v=localStorage.getItem('mer_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('mer_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -28,7 +28,7 @@ week(){head('Cardápio da semana');let w=ls.get('wk',0);const DIAS=['Seg','Ter',
 fav(){head('Favoritos');const f=ls.get('fav',[]);V.innerHTML=f.length?`<div class="list">${f.map(id=>item(D.r[id-1])).join('')}</div>`:'<p class="empty">Toque no 🤍 de uma receita para guardar aqui.</p>'},
 shop(){head('Lista de compras');const it=shopItems();const ck=ls.get('shopCk',[]);
  V.innerHTML=it.length?`<div class="box sh">${it.map(x=>`<label><input type="checkbox" ${ck.includes(x)?'checked':''} onchange="sck('${esc(x).replace(/'/g,"\\'")}',this.checked)"><span>${esc(x)}</span></label>`).join('')}</div><p class="empty" style="padding:10px">Receitas na lista: ${ls.get('shopR',[]).map(id=>esc(D.r[id-1].nome)).join(', ')}</p><button class="btn o" onclick="ls.set('shopR',[]);ls.set('shopCk',[]);go('shop')">Limpar lista</button>`:'<p class="empty">Abra uma receita e toque em "Adicionar à lista de compras", ou use o botão da Semana.</p>'},
-more(){head('Mais');V.innerHTML=`<h2>Conheça também</h2><div class="ups"><a class="up" href="${UP1}"><b>🎬 Aulas: Lancheira da Semana em 1 Hora</b><span>Veja a Nanna planejando, assando em lote e montando a lancheira.</span></a><a class="up" href="${UP2}"><b>🤫 Lanchinhos Secretos</b><span>20 receitas com legume escondido para o filho seletivo.</span></a></div><h2>Como instalar no celular</h2><div class="box" style="font-size:14px"><b>Android (Chrome):</b> menu ⋮ → "Adicionar à tela inicial".<br><br><b>iPhone (Safari):</b> botão compartilhar → "Adicionar à Tela de Início".</div><p class="warn">Merendinha da Nanna · Chef Nanna Azuos<br>Este material não substitui a orientação do pediatra ou nutricionista.</p>`}
+more(){head('Mais');V.innerHTML=`<h2>Conheça também</h2><div class="ups"><a class="up" href="${UP2}" target="_blank" rel="noopener"><b>🤫 Lanchinhos Secretos</b><span>20 receitas com legume escondido para o filho seletivo.</span></a></div><h2>Como instalar no celular</h2><div class="box" style="font-size:14px"><b>Android (Chrome):</b> menu ⋮ → "Adicionar à tela inicial".<br><br><b>iPhone (Safari):</b> botão compartilhar → "Adicionar à Tela de Início".</div><p class="warn">Merendinha da Nanna · Chef Nanna Azuos<br>Este material não substitui a orientação do pediatra ou nutricionista.</p>`}
 };
 function ckI(id,i,on){let c=ls.get('ck'+id,[]);c=on?[...c,i]:c.filter(x=>x!==i);ls.set('ck'+id,c)}
 function wk(d){let w=ls.get('wk',0)+d;w=(w+40)%40;ls.set('wk',w);views.week()}
